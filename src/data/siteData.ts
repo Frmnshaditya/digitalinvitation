@@ -31,12 +31,18 @@ export interface PortfolioItem {
     | 'Basic Invitation'
     | 'Standard Invitation'
     | 'Premium Invitation'
-    | 'Exclusive Invitation';
+    | 'Exclusive Invitation'
+    | 'Khitanan'
+    | 'Birthday Party'
+    | 'Aqiqah';
   filterGroup:
     | 'Basic Invitation'
     | 'Standard Invitation'
     | 'Premium Invitation'
-    | 'Exclusive Invitation';
+    | 'Exclusive Invitation'
+    | 'Khitanan'
+    | 'Birthday Party'
+    | 'Aqiqah';
   description: string;
   image: string;
   imagePosition?: string;
@@ -79,7 +85,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const HERO_IMAGE = '/assets/aistudio/images__11__c500f213.jpg';
-export const ABOUT_IMAGE = '/src/assets/images/about_editorial_craft_1795512305408.jpg';
+export const ABOUT_IMAGE = '/assets/aistudio/_3FECBC7A-9497-40BE-9005-03AB9F0FD849__e975bcd6.png';
 
 export const ABOUT_ADVANTAGES: { title: string; detail: string }[] = [
   {
@@ -304,6 +310,29 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     },
   },
   {
+    id: 'contoh-standard-invitation-2',
+    title: 'Putra & Putri — Standard Invitation',
+    category: 'Standard Invitation',
+    filterGroup: 'Standard Invitation',
+    description:
+      'Contoh nyata website undangan digital paket Standard Invitation bernuansa monokrom modern elegan lengkap dengan musik latar, tombol bagikan, serta tautan website aktif.',
+    image: '/assets/aistudio/_F1CBA086-E0E2-46BE-B6BB-8DF0C164D055__ea73922b.png',
+    isScreenshot: true,
+    demoUrl: 'https://standard2.vowsss.com/',
+    recommendedPackage: 'Standard Invitation',
+    demoPreview: {
+      coupleNames: 'Putra & Putri',
+      weddingDate: 'Minggu, 08 November 2026',
+      venue: 'Lokasi Acara',
+      city: 'Modern Monokrom',
+      quote: 'The Wedding Of Putra & Putri.',
+      accentHex: '#0A0A0A',
+      surfaceHex: '#FFFFFF',
+      inkHex: '#0A0A0A',
+      motifLabel: 'Standard Invitation',
+    },
+  },
+  {
     id: 'contoh-premium-invitation-1',
     title: 'Putra & Putri — Premium Invitation',
     category: 'Premium Invitation',
@@ -320,6 +349,29 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       venue: 'Lokasi Acara',
       city: 'Klasik Nusantara',
       quote: 'The Wedding of Putra & Putri.',
+      accentHex: '#0A0A0A',
+      surfaceHex: '#FFFFFF',
+      inkHex: '#0A0A0A',
+      motifLabel: 'Premium Invitation',
+    },
+  },
+  {
+    id: 'contoh-premium-invitation-2',
+    title: 'Adinda & John — Premium Invitation',
+    category: 'Premium Invitation',
+    filterGroup: 'Premium Invitation',
+    description:
+      'Contoh nyata website undangan digital paket Premium Invitation bernuansa artistik batik dan ilustrasi klasik cokelat krem lengkap dengan musik latar serta tautan website aktif.',
+    image: '/assets/aistudio/_A9EACA31-B0B5-45BF-858F-5A042F54024F__78ba2702.png',
+    isScreenshot: true,
+    demoUrl: 'https://premium2.vowsss.com/',
+    recommendedPackage: 'Premium Invitation',
+    demoPreview: {
+      coupleNames: 'Adinda & John',
+      weddingDate: 'Sabtu, 26 Desember 2026',
+      venue: 'Lokasi Acara',
+      city: 'Artistik Batik',
+      quote: 'Adinda & John.',
       accentHex: '#0A0A0A',
       surfaceHex: '#FFFFFF',
       inkHex: '#0A0A0A',

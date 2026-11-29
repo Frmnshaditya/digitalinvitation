@@ -27,11 +27,33 @@ export function buildPackageOrderUrl(packageName: string, price: string): string
   return `https://wa.me/${BRAND_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export const DEFAULT_CONSULTATION_MESSAGE =
+  'Halo VowsssDigital!\n\nSaya tertarik untuk menggunakan jasa pembuatan undangan digital. Boleh minta informasi mengenai pilihan desain, fitur yang tersedia, serta daftar harga paket undangannya?\n\nTerima kasih!';
+
+export const DEFAULT_EMAIL_SUBJECT = 'Konsultasi Pembuatan Undangan Digital — VowsssDigital';
+
 /**
  * Membuat tautan WhatsApp untuk konsultasi umum atau tema khusus.
  */
 export function buildConsultationUrl(customMessage?: string): string {
-  const defaultMessage =
-    'Halo VowsssDigital!\n\nSaya tertarik untuk menggunakan jasa pembuatan undangan digital. Boleh minta informasi mengenai pilihan desain, fitur yang tersedia, serta daftar harga paket undangannya?\n\nTerima kasih!';
-  return `https://wa.me/${BRAND_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(customMessage || defaultMessage)}`;
+  return `https://wa.me/${BRAND_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(customMessage || DEFAULT_CONSULTATION_MESSAGE)}`;
 }
+
+/**
+ * Membuat tautan mailto dengan subjek dan isi pesan otomatis ke email brand.
+ */
+export function buildEmailMailtoUrl(subject?: string, body?: string): string {
+  const mailSubject = subject?.trim() || DEFAULT_EMAIL_SUBJECT;
+  const mailBody = body?.trim() || DEFAULT_CONSULTATION_MESSAGE;
+  return `mailto:${BRAND_CONFIG.contact.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+}
+
+/**
+ * Membuat tautan Gmail Web Compose dengan tujuan, subjek, dan isi pesan otomatis.
+ */
+export function buildGmailComposeUrl(subject?: string, body?: string): string {
+  const mailSubject = subject?.trim() || DEFAULT_EMAIL_SUBJECT;
+  const mailBody = body?.trim() || DEFAULT_CONSULTATION_MESSAGE;
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BRAND_CONFIG.contact.email)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+}
+

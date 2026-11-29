@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Calendar, ExternalLink, Heart, MapPin, MessageCircle, X } from 'lucide-react';
+import { Calendar, ExternalLink, Heart, MapPin, X } from 'lucide-react';
 import { BRAND_CONFIG, buildConsultationUrl } from '../config/brand';
 import { PortfolioItem } from '../data/siteData';
 import { EditorialImage } from './EditorialImage';
+import { WhatsAppIcon } from './SocialIcons';
 
 interface DemoPreviewModalProps {
   item: PortfolioItem | null;
@@ -196,7 +197,7 @@ export function DemoPreviewModal({ item, onClose }: DemoPreviewModalProps) {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-[18px] h-[18px]" />
                 <span>Pesan Tema Ini via WhatsApp</span>
               </a>
 

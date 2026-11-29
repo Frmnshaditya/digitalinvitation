@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
+import { EmailComposeModal } from './components/EmailComposeModal';
 import { FaqSection } from './components/FaqSection';
 import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
@@ -19,6 +20,7 @@ import { ServicesSection } from './components/ServicesSection';
 
 export default function App() {
   const [highlightedPackageId, setHighlightedPackageId] = useState<string | null>(null);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0A0A0A]">
@@ -33,11 +35,15 @@ export default function App() {
         <PortfolioSection />
         <OrderFlowSection />
         <FaqSection />
-        <ContactSection />
+        <ContactSection onOpenEmailModal={() => setIsEmailModalOpen(true)} />
       </main>
 
-      <Footer />
+      <Footer onOpenEmailModal={() => setIsEmailModalOpen(true)} />
       <FloatingActions />
+      <EmailComposeModal
+        isOpen={isEmailModalOpen}
+        onClose={() => setIsEmailModalOpen(false)}
+      />
     </div>
   );
 }

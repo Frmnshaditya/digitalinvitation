@@ -1,7 +1,8 @@
-import { Check, MessageCircle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { buildPackageOrderUrl } from '../config/brand';
 import { PRICING_PACKAGES, PricingPackage } from '../data/siteData';
+import { WhatsAppIcon } from './SocialIcons';
 
 interface PricelistSectionProps {
   highlightedPackageId: string | null;
@@ -129,7 +130,7 @@ export function PricelistSection({ highlightedPackageId }: PricelistSectionProps
                         : 'bg-[#F5F5F5] text-[#0A0A0A] border border-[#D4D4D4] hover:bg-[#5BE2E7] hover:border-[#5BE2E7]'
                     }`}
                   >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <WhatsAppIcon className="w-[18px] h-[18px]" />
                     <span>Pesan Paket Ini</span>
                   </a>
                 </div>

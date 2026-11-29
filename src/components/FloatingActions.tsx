@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
 import { buildConsultationUrl } from '../config/brand';
+import { WhatsAppIcon } from './SocialIcons';
 
 export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -31,7 +31,7 @@ export function FloatingActions() {
         aria-label="Konsultasi via WhatsApp"
         className="group inline-flex items-center gap-2 h-11 px-4 sm:px-5 rounded-full bg-[#5BE2E7] text-[#0A0A0A] border border-[#5BE2E7] shadow-lg hover:bg-[#43CFD5] hover:border-[#43CFD5] transition-colors duration-150 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
       >
-        <MessageCircle className="w-4 h-4 text-[#0A0A0A] shrink-0" />
+        <WhatsAppIcon className="w-[18px] h-[18px]" />
         <span className="hidden sm:inline">Konsultasi WhatsApp</span>
         <span className="sm:hidden">WhatsApp</span>
       </a>

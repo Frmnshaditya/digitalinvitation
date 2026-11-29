@@ -1,9 +1,13 @@
-import { Instagram, Mail, MessageCircle, Music2 } from 'lucide-react';
-import { BRAND_CONFIG, buildConsultationUrl } from '../config/brand';
+import { BRAND_CONFIG, buildConsultationUrl, buildEmailMailtoUrl } from '../config/brand';
 import { NAV_ITEMS } from '../data/siteData';
 import { BrandLogo } from './BrandLogo';
+import { GmailIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
 
-export function Footer() {
+interface FooterProps {
+  onOpenEmailModal?: () => void;
+}
+
+export function Footer({ onOpenEmailModal }: FooterProps) {
   const whatsappUrl = buildConsultationUrl();
 
   return (
@@ -54,16 +58,22 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 hover:text-[#5BE2E7] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-white shrink-0" />
+                  <WhatsAppIcon className="w-[18px] h-[18px]" />
                   <span className="tabular-nums">{BRAND_CONFIG.contact.whatsappDisplay}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${BRAND_CONFIG.contact.email}`}
+                  href={buildEmailMailtoUrl()}
+                  onClick={(e) => {
+                    if (onOpenEmailModal && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onOpenEmailModal();
+                    }
+                  }}
                   className="inline-flex items-center gap-2.5 hover:text-[#5BE2E7] transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-white shrink-0" />
+                  <GmailIcon className="w-[18px] h-[18px]" />
                   <span>{BRAND_CONFIG.contact.email}</span>
                 </a>
               </li>
@@ -74,7 +84,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 hover:text-[#5BE2E7] transition-colors"
                 >
-                  <Instagram className="w-4 h-4 text-white shrink-0" />
+                  <InstagramIcon className="w-[18px] h-[18px]" />
                   <span>Instagram: {BRAND_CONFIG.contact.instagramHandle}</span>
                 </a>
               </li>
@@ -85,7 +95,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 hover:text-[#5BE2E7] transition-colors"
                 >
-                  <Music2 className="w-4 h-4 text-white shrink-0" />
+                  <TikTokIcon className="w-[18px] h-[18px]" />
                   <span>TikTok: {BRAND_CONFIG.contact.tiktokHandle}</span>
                 </a>
               </li>

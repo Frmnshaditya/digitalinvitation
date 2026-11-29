@@ -1,8 +1,9 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_CONFIG, buildConsultationUrl } from '../config/brand';
 import { HERO_IMAGE } from '../data/siteData';
 import { EditorialImage } from './EditorialImage';
+import { WhatsAppIcon } from './SocialIcons';
 
 const HERO_TRUST_POINTS = [
   { label: '04 Pilihan Paket', detail: 'Mulai dari Rp50.000' },
@@ -57,7 +58,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:border-[#5BE2E7] hover:bg-[#5BE2E7] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
               >
-                <MessageCircle className="w-4 h-4 text-[#0A0A0A]" />
+                <WhatsAppIcon className="w-[18px] h-[18px]" />
                 <span>Konsultasi Sekarang</span>
               </a>
             </div>

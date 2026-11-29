@@ -20,9 +20,9 @@ export function AboutSection() {
               <div className="w-full h-[320px] sm:h-[400px] lg:h-full overflow-hidden rounded-md bg-[#E5E5E5]">
                 <EditorialImage
                   src={ABOUT_IMAGE}
-                  alt="Detail undangan digital dengan pita sutra, segel lilin, dan bunga mawar putih"
+                  alt="Contoh tampilan undangan digital bernuansa batik klasik"
                   fallbackTitle="Keindahan Detail Undangan"
-                  className="w-full h-full object-cover grayscale-[20%] contrast-[1.03]"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
             </div>

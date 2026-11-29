@@ -1,9 +1,14 @@
 import { useState } from 'react';
-import { ArrowUpRight, Instagram, Mail, MessageCircle, Music2 } from 'lucide-react';
-import { BRAND_CONFIG, buildConsultationUrl } from '../config/brand';
+import { ArrowUpRight } from 'lucide-react';
+import { BRAND_CONFIG, buildConsultationUrl, buildEmailMailtoUrl } from '../config/brand';
 import { INVITATION_CATEGORIES, PRICING_PACKAGES } from '../data/siteData';
+import { GmailIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
 
-export function ContactSection() {
+interface ContactSectionProps {
+  onOpenEmailModal?: () => void;
+}
+
+export function ContactSection({ onOpenEmailModal }: ContactSectionProps) {
   const [coupleName, setCoupleName] = useState('');
   const [invitationType, setInvitationType] = useState(INVITATION_CATEGORIES[0].title);
   const [selectedPkgId, setSelectedPkgId] = useState('standard');
@@ -51,7 +56,7 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-[18px] h-[18px]" />
                 <span>Hubungi via WhatsApp</span>
               </a>
             </div>
@@ -65,7 +70,7 @@ export function ContactSection() {
                 className="p-4 bg-white border border-[#E5E5E5] hover:border-[#5BE2E7] rounded-lg flex items-center justify-between gap-3 transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <MessageCircle className="w-5 h-5 text-[#0A0A0A] shrink-0" />
+                  <WhatsAppIcon className="w-6 h-6" />
                   <div className="min-w-0">
                     <p className="text-xs text-[#525252]">WhatsApp</p>
                     <p className="text-sm font-medium text-[#0A0A0A] truncate tabular-nums">
@@ -83,7 +88,7 @@ export function ContactSection() {
                 className="p-4 bg-white border border-[#E5E5E5] hover:border-[#5BE2E7] rounded-lg flex items-center justify-between gap-3 transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Instagram className="w-5 h-5 text-[#0A0A0A] shrink-0" />
+                  <InstagramIcon className="w-6 h-6" />
                   <div className="min-w-0">
                     <p className="text-xs text-[#525252]">Instagram</p>
                     <p className="text-sm font-medium text-[#0A0A0A] truncate">
@@ -101,7 +106,7 @@ export function ContactSection() {
                 className="p-4 bg-white border border-[#E5E5E5] hover:border-[#5BE2E7] rounded-lg flex items-center justify-between gap-3 transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Music2 className="w-5 h-5 text-[#0A0A0A] shrink-0" />
+                  <TikTokIcon className="w-6 h-6" />
                   <div className="min-w-0">
                     <p className="text-xs text-[#525252]">TikTok</p>
                     <p className="text-sm font-medium text-[#0A0A0A] truncate">
@@ -113,11 +118,17 @@ export function ContactSection() {
               </a>
 
               <a
-                href={`mailto:${BRAND_CONFIG.contact.email}`}
+                href={buildEmailMailtoUrl()}
+                onClick={(e) => {
+                  if (onOpenEmailModal && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onOpenEmailModal();
+                  }
+                }}
                 className="p-4 bg-white border border-[#E5E5E5] hover:border-[#5BE2E7] rounded-lg flex items-center justify-between gap-3 transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="w-5 h-5 text-[#0A0A0A] shrink-0" />
+                  <GmailIcon className="w-6 h-6" />
                   <div className="min-w-0">
                     <p className="text-xs text-[#525252]">Email</p>
                     <p className="text-sm font-medium text-[#0A0A0A] truncate">
@@ -234,7 +245,7 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-[18px] h-[18px]" />
                   <span>Kirim Konsultasi via WhatsApp</span>
                 </a>
               </div>

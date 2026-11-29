@@ -10,7 +10,10 @@ type FilterGroup =
   | 'Basic Invitation'
   | 'Standard Invitation'
   | 'Premium Invitation'
-  | 'Exclusive Invitation';
+  | 'Exclusive Invitation'
+  | 'Khitanan'
+  | 'Birthday Party'
+  | 'Aqiqah';
 
 const FILTER_OPTIONS: FilterGroup[] = [
   'Semua',
@@ -18,6 +21,9 @@ const FILTER_OPTIONS: FilterGroup[] = [
   'Standard Invitation',
   'Premium Invitation',
   'Exclusive Invitation',
+  'Khitanan',
+  'Birthday Party',
+  'Aqiqah',
 ];
 
 export function PortfolioSection() {
@@ -80,6 +86,18 @@ export function PortfolioSection() {
             {activeFilter === 'Basic Invitation' && (
               <a
                 href="https://basicinvitation.digitalinvitation.biz.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Buka Website Contoh</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+
+            {activeFilter === 'Standard Invitation' && (
+              <a
+                href="https://standard2.vowsss.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"

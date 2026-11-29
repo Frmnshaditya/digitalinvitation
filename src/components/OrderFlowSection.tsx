@@ -1,6 +1,7 @@
-import { Eye, FileText, MessageCircle, PackageCheck, Palette, Send } from 'lucide-react';
+import { Eye, FileText, PackageCheck, Palette, Send } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ORDER_STEPS, OrderStep } from '../data/siteData';
+import { WhatsAppIcon } from './SocialIcons';
 
 function StepIcon({ name }: { name: OrderStep['iconName'] }) {
   const iconClass = 'w-5 h-5 text-[#0A0A0A]';
@@ -8,7 +9,7 @@ function StepIcon({ name }: { name: OrderStep['iconName'] }) {
     case 'package':
       return <PackageCheck className={iconClass} strokeWidth={1.7} />;
     case 'message':
-      return <MessageCircle className={iconClass} strokeWidth={1.7} />;
+      return <WhatsAppIcon className="w-6 h-6" />;
     case 'file':
       return <FileText className={iconClass} strokeWidth={1.7} />;
     case 'palette':
