@@ -75,7 +75,7 @@ export function EmailComposeModal({ isOpen, onClose }: EmailComposeModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Tutup jendela kirim email"
-            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-md text-[#525252] hover:text-[#0A0A0A] hover:bg-[#5BE2E7] transition-colors focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-md bg-white text-[#525252] hover:text-white hover:bg-[#0A0A0A] active:text-white active:bg-[#0A0A0A] transition-colors focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -91,7 +91,7 @@ export function EmailComposeModal({ isOpen, onClose }: EmailComposeModalProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] rounded transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded transition-colors shrink-0"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Tersalin' : 'Salin Email'}</span>
@@ -129,7 +129,7 @@ export function EmailComposeModal({ isOpen, onClose }: EmailComposeModalProps) {
               href={gmailUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors whitespace-nowrap"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors whitespace-nowrap"
             >
               <GmailIcon className="w-[18px] h-[18px]" />
               <span>Kirim via Gmail</span>
@@ -138,7 +138,7 @@ export function EmailComposeModal({ isOpen, onClose }: EmailComposeModalProps) {
 
             <a
               href={mailtoUrl}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] border border-[#D4D4D4] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4" />
               <span>Aplikasi Email Lain</span>

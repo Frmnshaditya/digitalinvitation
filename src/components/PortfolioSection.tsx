@@ -8,9 +8,9 @@ import { EditorialImage } from './EditorialImage';
 type FilterGroup =
   | 'Semua'
   | 'Basic Invitation'
-  | 'Standard Invitation'
   | 'Premium Invitation'
   | 'Exclusive Invitation'
+  | 'Wedding'
   | 'Khitanan'
   | 'Birthday Party'
   | 'Aqiqah';
@@ -18,9 +18,9 @@ type FilterGroup =
 const FILTER_OPTIONS: FilterGroup[] = [
   'Semua',
   'Basic Invitation',
-  'Standard Invitation',
   'Premium Invitation',
   'Exclusive Invitation',
+  'Wedding',
   'Khitanan',
   'Birthday Party',
   'Aqiqah',
@@ -33,15 +33,19 @@ export function PortfolioSection() {
   const filteredItems =
     activeFilter === 'Semua'
       ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.filterGroup === activeFilter);
+      : activeFilter === 'Wedding'
+        ? PORTFOLIO_ITEMS.filter(
+            (item) => item.filterGroup === 'Wedding' || item.eventType === 'Wedding'
+          )
+        : PORTFOLIO_ITEMS.filter((item) => item.filterGroup === activeFilter);
 
   return (
-    <section id="portofolio" className="bg-white py-16 md:py-24">
+    <section id="template" className="bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 mb-10 md:mb-12">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#525252] tracking-wide mb-3">
-              Portofolio &amp; Contoh Undangan
+              Template &amp; Contoh Undangan
             </p>
             <h2
               className="font-sans font-semibold text-[#0A0A0A] leading-tight tracking-tight mb-3"
@@ -71,10 +75,10 @@ export function PortfolioSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(group)}
-                    className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md border transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#0A0A0A] ${
                       isActive
-                        ? 'bg-[#5BE2E7] text-[#0A0A0A]'
-                        : 'text-[#525252] hover:text-[#0A0A0A] hover:bg-[#5BE2E7]'
+                        ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                        : 'bg-white text-[#0A0A0A] border-transparent hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A]'
                     }`}
                   >
                     {group}
@@ -88,19 +92,7 @@ export function PortfolioSection() {
                 href="https://basicinvitation.digitalinvitation.biz.id/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Buka Website Contoh</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
-
-            {activeFilter === 'Standard Invitation' && (
-              <a
-                href="https://standard2.vowsss.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Buka Website Contoh</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -112,7 +104,7 @@ export function PortfolioSection() {
                 href="https://premiumtamplate1.vowsss.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Buka Website Contoh</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -137,13 +129,13 @@ export function PortfolioSection() {
               <button
                 type="button"
                 onClick={() => setActiveFilter('Semua')}
-                className="px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors"
+                className="px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors"
               >
                 Lihat Semua
               </button>
               <a
                 href="#pricelist"
-                className="px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors"
+                className="px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors"
               >
                 Lihat Detail Paket
               </a>
@@ -236,18 +228,18 @@ export function PortfolioSection() {
                         href={item.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors duration-150 whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] border border-[#D4D4D4] rounded-md transition-colors duration-150 whitespace-nowrap"
                       >
-                        <ExternalLink className="w-4 h-4 text-[#0A0A0A]" />
+                        <ExternalLink className="w-4 h-4" />
                         <span>Lihat</span>
                       </a>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setSelectedDemo(item)}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] hover:border-[#5BE2E7] border border-[#D4D4D4] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] border border-[#D4D4D4] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
                       >
-                        <Eye className="w-4 h-4 text-[#0A0A0A]" />
+                        <Eye className="w-4 h-4" />
                         <span>Lihat</span>
                       </button>
                     )}

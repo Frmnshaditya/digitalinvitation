@@ -38,12 +38,11 @@ export function PricelistSection({ highlightedPackageId }: PricelistSectionProps
           </p>
         </div>
 
-        {/* 4-Card Comparison Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+        {/* 3-Card Comparison Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {PRICING_PACKAGES.map((pkg, index) => {
             const isHighlighted = highlightedPackageId === pkg.id;
             const isFeatured = Boolean(pkg.featured);
-            const isExclusive = pkg.id === 'exclusive';
             const orderUrl = buildPackageOrderUrl(pkg.name, pkg.price);
 
             return (
@@ -82,18 +81,32 @@ export function PricelistSection({ highlightedPackageId }: PricelistSectionProps
                     <div className="mb-5 pb-5 border-b border-[#E5E5E5]">
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <h3 className="font-sans text-sm font-bold tracking-wider text-[#0A0A0A]">
-                          {pkg.name}
+                          {pkg.number} — {pkg.name}
                         </h3>
-                        <span className="text-xs font-medium text-[#525252] whitespace-nowrap">
-                          {pkg.domainNote}
-                        </span>
                       </div>
 
-                      <div className="flex items-baseline gap-1.5 my-3">
+                      {pkg.originalPrice && (
+                        <div className="flex items-center gap-2 mt-3">
+                          <span className="text-sm sm:text-base font-medium text-[#737373] line-through tabular-nums">
+                            {pkg.originalPrice}
+                          </span>
+                          <span className="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide bg-[#0A0A0A] text-white rounded">
+                            Promo
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="flex items-baseline gap-1.5 mt-1 mb-2">
                         <span className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight text-[#0A0A0A] tabular-nums">
                           {pkg.price}
                         </span>
                       </div>
+
+                      {pkg.subtitle && (
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#525252] mb-2.5">
+                          {pkg.subtitle}
+                        </p>
+                      )}
 
                       <p className="text-sm sm:text-[15px] text-[#525252] leading-relaxed">
                         {pkg.description}
@@ -124,11 +137,7 @@ export function PricelistSection({ highlightedPackageId }: PricelistSectionProps
                     href={orderUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
-                      isFeatured || isExclusive
-                        ? 'bg-[#5BE2E7] text-[#0A0A0A] hover:bg-[#43CFD5]'
-                        : 'bg-[#F5F5F5] text-[#0A0A0A] border border-[#D4D4D4] hover:bg-[#5BE2E7] hover:border-[#5BE2E7]'
-                    }`}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium rounded-md bg-white text-[#0A0A0A] border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                   >
                     <WhatsAppIcon className="w-[18px] h-[18px]" />
                     <span>Pesan Paket Ini</span>

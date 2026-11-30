@@ -11,7 +11,7 @@ interface ContactSectionProps {
 export function ContactSection({ onOpenEmailModal }: ContactSectionProps) {
   const [coupleName, setCoupleName] = useState('');
   const [invitationType, setInvitationType] = useState(INVITATION_CATEGORIES[0].title);
-  const [selectedPkgId, setSelectedPkgId] = useState('standard');
+  const [selectedPkgId, setSelectedPkgId] = useState('premium');
   const [themeNote, setThemeNote] = useState('Modern Minimalis');
 
   const selectedPkg =
@@ -54,7 +54,7 @@ export function ContactSection({ onOpenEmailModal }: ContactSectionProps) {
                 href={directWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
               >
                 <WhatsAppIcon className="w-[18px] h-[18px]" />
                 <span>Hubungi via WhatsApp</span>
@@ -243,7 +243,7 @@ export function ContactSection({ onOpenEmailModal }: ContactSectionProps) {
                   href={consultWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                 >
                   <WhatsAppIcon className="w-[18px] h-[18px]" />
                   <span>Kirim Konsultasi via WhatsApp</span>

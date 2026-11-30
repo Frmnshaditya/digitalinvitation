@@ -6,7 +6,7 @@ import { EditorialImage } from './EditorialImage';
 import { WhatsAppIcon } from './SocialIcons';
 
 const HERO_TRUST_POINTS = [
-  { label: '04 Pilihan Paket', detail: 'Mulai dari Rp50.000' },
+  { label: '03 Pilihan Paket', detail: 'Promo Mulai Rp50.000' },
   { label: '06+ Kategori Tema', detail: 'Modern hingga Adat Nusantara' },
   { label: '100% Responsif', detail: 'Nyaman di Smartphone & Desktop' },
   { label: 'Konsultasi Langsung', detail: 'Pendampingan Desain Personal' },
@@ -46,7 +46,7 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#pricelist"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-[#5BE2E7] hover:bg-[#43CFD5] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
               >
                 <span>Lihat Pricelist</span>
                 <ArrowRight className="w-4 h-4" />
@@ -56,7 +56,7 @@ export function HeroSection() {
                 href={consultationHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:border-[#5BE2E7] hover:bg-[#5BE2E7] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
               >
                 <WhatsAppIcon className="w-[18px] h-[18px]" />
                 <span>Konsultasi Sekarang</span>

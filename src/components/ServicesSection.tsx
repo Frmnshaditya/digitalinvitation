@@ -36,7 +36,7 @@ export function ServicesSection({ onSelectPackage }: ServicesSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {SERVICES_LIST.map((service, index) => (
             <motion.article
               key={service.id}
@@ -63,10 +63,10 @@ export function ServicesSection({ onSelectPackage }: ServicesSectionProps) {
                 <button
                   type="button"
                   onClick={() => handleDetailClick(service.packageId)}
-                  className="inline-flex items-center justify-between w-full px-4 py-2.5 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#5BE2E7] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+                  className="inline-flex items-center justify-between w-full px-4 py-2.5 text-sm font-medium text-[#0A0A0A] bg-white border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
                 >
                   <span>Lihat Detail Paket</span>
-                  <ArrowDownRight className="w-4 h-4 text-[#0A0A0A]" />
+                  <ArrowDownRight className="w-4 h-4" />
                 </button>
               </div>
             </motion.article>
@@ -85,8 +85,8 @@ export function ServicesSection({ onSelectPackage }: ServicesSectionProps) {
               </h3>
             </div>
             <p className="text-sm text-[#525252] max-w-md leading-relaxed">
-              Seluruh jenis undangan di bawah ini dapat dipesan menggunakan paket Basic, Standard,
-              Premium, maupun Exclusive.
+              Seluruh jenis undangan di bawah ini dapat dipesan menggunakan paket Basic, Premium,
+              maupun Exclusive.
             </p>
           </div>
 
