@@ -1,8 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_CONFIG, buildConsultationUrl } from '../config/brand';
-import { HERO_IMAGE } from '../data/siteData';
-import { EditorialImage } from './EditorialImage';
+import { LanyardCard } from './LanyardCard';
 import { WhatsAppIcon } from './SocialIcons';
 
 const HERO_TRUST_POINTS = [
@@ -69,18 +68,10 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex"
+            className="lg:col-span-5 flex items-center justify-center"
           >
-            <div className="w-full p-2.5 bg-white border border-[#E5E5E5] rounded-lg">
-              <div className="relative w-full h-[380px] sm:h-[460px] lg:h-full lg:min-h-[500px] overflow-hidden rounded-md bg-[#F5F5F5]">
-                <EditorialImage
-                  src={HERO_IMAGE}
-                  alt="Potret elegan dalam balutan busana adat bernuansa klasik dan romantis"
-                  fallbackTitle="Undangan Digital"
-                  priority
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
+            <div className="w-full">
+              <LanyardCard />
             </div>
           </motion.div>
         </div>
