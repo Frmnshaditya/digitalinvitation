@@ -1,29 +1,94 @@
-import { Check } from 'lucide-react';
-import { motion } from 'motion/react';
-import { ABOUT_ADVANTAGES, ABOUT_IMAGE } from '../data/siteData';
-import { EditorialImage } from './EditorialImage';
+import { useEffect, useState } from 'react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ABOUT_ADVANTAGES, PORTFOLIO_ITEMS } from '../data/siteData';
 
 export function AboutSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const slides = PORTFOLIO_ITEMS;
+  const currentSlide = slides[activeIndex % slides.length];
+
+  useEffect(() => {
+    if (isPaused || slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isPaused, slides.length]);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+  };
+
   return (
     <section id="tentang-kami" className="bg-[#F5F5F5] py-16 md:py-24 border-y border-[#E5E5E5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          {/* Editorial Craft Photography */}
+          {/* Rotating Template Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
-            <div className="w-full p-2.5 bg-white border border-[#E5E5E5] rounded-lg">
-              <div className="w-full h-[320px] sm:h-[400px] lg:h-full overflow-hidden rounded-md bg-[#E5E5E5]">
-                <EditorialImage
-                  src={ABOUT_IMAGE}
-                  alt="Contoh tampilan undangan digital bernuansa batik klasik"
-                  fallbackTitle="Keindahan Detail Undangan"
-                  className="w-full h-full object-cover object-center"
-                />
+            <div className="w-full p-2.5 bg-white border border-[#E5E5E5] rounded-lg flex flex-col">
+              <div className="relative w-full h-[360px] sm:h-[430px] lg:h-full lg:min-h-[460px] overflow-hidden rounded-md bg-[#FAF6F4]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide.id}
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 1.01 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-0 p-3 pb-14 flex items-center justify-center"
+                  >
+                    <img
+                      src={currentSlide.image}
+                      alt={`Contoh tampilan ${currentSlide.title}`}
+                      className="w-full h-full object-contain rounded-sm"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Bottom Caption & Slide Controls */}
+                <div className="absolute inset-x-0 bottom-0 z-10 px-3.5 py-2.5 bg-white/95 backdrop-blur-xs border-t border-[#E5E5E5] flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium text-[#525252] truncate">
+                      {currentSlide.category}
+                    </p>
+                    <p className="text-xs sm:text-sm font-semibold text-[#0A0A0A] truncate">
+                      {currentSlide.title}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Template sebelumnya"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-white text-[#0A0A0A] border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Template berikutnya"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-white text-[#0A0A0A] border border-[#D4D4D4] hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white transition-colors"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>
