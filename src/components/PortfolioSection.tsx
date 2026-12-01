@@ -33,11 +33,9 @@ export function PortfolioSection() {
   const filteredItems =
     activeFilter === 'Semua'
       ? PORTFOLIO_ITEMS
-      : activeFilter === 'Wedding'
-        ? PORTFOLIO_ITEMS.filter(
-            (item) => item.filterGroup === 'Wedding' || item.eventType === 'Wedding'
-          )
-        : PORTFOLIO_ITEMS.filter((item) => item.filterGroup === activeFilter);
+      : PORTFOLIO_ITEMS.filter(
+          (item) => item.filterGroup === activeFilter || item.eventType === activeFilter
+        );
 
   return (
     <section id="template" className="bg-white py-16 md:py-24">
@@ -102,6 +100,18 @@ export function PortfolioSection() {
             {activeFilter === 'Premium Invitation' && (
               <a
                 href="https://premiumtamplate1.vowsss.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Buka Website Contoh</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+
+            {activeFilter === 'Khitanan' && (
+              <a
+                href="https://khitanan1.vowsss.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white hover:border-[#0A0A0A] active:bg-[#0A0A0A] active:text-white active:border-[#0A0A0A] border border-[#D4D4D4] rounded-md transition-colors whitespace-nowrap shrink-0"
