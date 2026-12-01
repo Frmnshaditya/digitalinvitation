@@ -399,7 +399,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       'Contoh nyata website undangan digital paket Premium Invitation bernuansa adat Jawa klasik hitam dan emas yang elegan lengkap dengan tautan website aktif.',
     image: '/assets/aistudio/_C72DECAA-FB5D-4037-AD3E-0B63ABDDFC18__80cd7ea2.png',
     isScreenshot: true,
-    demoUrl: 'https://khitanan1.vowsss.com/',
+    demoUrl: 'https://premium3.vowsss.com/',
     recommendedPackage: 'Premium Invitation',
     demoPreview: {
       coupleNames: 'Sekar & Bagas',

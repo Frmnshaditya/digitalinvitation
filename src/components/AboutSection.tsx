@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ABOUT_ADVANTAGES, PORTFOLIO_ITEMS } from '../data/siteData';
+import { ABOUT_ADVANTAGES, PORTFOLIO_ITEMS, PRICING_PACKAGES } from '../data/siteData';
 
 export function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -9,6 +9,9 @@ export function AboutSection() {
 
   const slides = PORTFOLIO_ITEMS;
   const currentSlide = slides[activeIndex % slides.length];
+  const currentPkg = PRICING_PACKAGES.find(
+    (pkg) => pkg.name.toLowerCase() === currentSlide.recommendedPackage.toLowerCase()
+  );
 
   useEffect(() => {
     if (isPaused || slides.length <= 1) return;
@@ -62,9 +65,27 @@ export function AboutSection() {
                 {/* Bottom Caption & Slide Controls */}
                 <div className="absolute inset-x-0 bottom-0 z-10 px-3.5 py-2.5 bg-white/95 backdrop-blur-xs border-t border-[#E5E5E5] flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-[#525252] truncate">
-                      {currentSlide.category}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#525252]">
+                      <span className="truncate">{currentSlide.category}</span>
+                      {currentPkg && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          {currentPkg.originalPrice && (
+                            <span className="line-through text-[#737373] tabular-nums">
+                              {currentPkg.originalPrice}
+                            </span>
+                          )}
+                          <span className="font-semibold text-[#0A0A0A] tabular-nums">
+                            {currentPkg.price}
+                          </span>
+                          {currentPkg.originalPrice && (
+                            <span className="px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide bg-[#0A0A0A] text-white rounded">
+                              Promo
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </div>
                     <p className="text-xs sm:text-sm font-semibold text-[#0A0A0A] truncate">
                       {currentSlide.title}
                     </p>

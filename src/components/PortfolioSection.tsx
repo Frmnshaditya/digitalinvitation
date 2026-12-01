@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ExternalLink, Eye } from 'lucide-react';
 import { motion } from 'motion/react';
-import { PORTFOLIO_ITEMS, PortfolioItem } from '../data/siteData';
+import { PORTFOLIO_ITEMS, PRICING_PACKAGES, PortfolioItem } from '../data/siteData';
 import { DemoPreviewModal } from './DemoPreviewModal';
 import { EditorialImage } from './EditorialImage';
 
@@ -190,6 +190,10 @@ export function PortfolioSection() {
                 </div>
               );
 
+              const matchedPkg = PRICING_PACKAGES.find(
+                (pkg) => pkg.name.toLowerCase() === item.recommendedPackage.toLowerCase()
+              );
+
               return (
                 <motion.article
                   key={item.id}
@@ -225,6 +229,25 @@ export function PortfolioSection() {
                       <h3 className="font-sans text-xl font-semibold text-[#0A0A0A] tracking-tight mb-2">
                         {item.title}
                       </h3>
+
+                      {matchedPkg && (
+                        <div className="flex flex-wrap items-center gap-2 mb-3">
+                          {matchedPkg.originalPrice && (
+                            <span className="text-xs sm:text-sm font-medium text-[#737373] line-through tabular-nums">
+                              {matchedPkg.originalPrice}
+                            </span>
+                          )}
+                          <span className="text-base sm:text-lg font-semibold text-[#0A0A0A] tabular-nums">
+                            {matchedPkg.price}
+                          </span>
+                          {matchedPkg.originalPrice && (
+                            <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-[#0A0A0A] text-white rounded">
+                              Promo
+                            </span>
+                          )}
+                        </div>
+                      )}
+
                       <p className="text-sm sm:text-[15px] text-[#525252] leading-relaxed">
                         {item.description}
                       </p>

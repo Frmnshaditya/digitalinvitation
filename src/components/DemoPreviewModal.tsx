@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Calendar, ExternalLink, Heart, MapPin, X } from 'lucide-react';
 import { BRAND_CONFIG, buildConsultationUrl } from '../config/brand';
-import { PortfolioItem } from '../data/siteData';
+import { PRICING_PACKAGES, PortfolioItem } from '../data/siteData';
 import { EditorialImage } from './EditorialImage';
 import { WhatsAppIcon } from './SocialIcons';
 
@@ -33,6 +33,9 @@ export function DemoPreviewModal({ item, onClose }: DemoPreviewModalProps) {
   if (!item) return null;
 
   const { demoPreview } = item;
+  const matchedPkg = PRICING_PACKAGES.find(
+    (pkg) => pkg.name.toLowerCase() === item.recommendedPackage.toLowerCase()
+  );
   const whatsappOrderUrl = buildConsultationUrl(
     `Halo ${BRAND_CONFIG.name}, saya tertarik memesan undangan digital dengan tema "${item.title}" (${item.category}). Boleh saya konsultasikan detailnya?`
   );
@@ -186,7 +189,27 @@ export function DemoPreviewModal({ item, onClose }: DemoPreviewModalProps) {
 
               <div>
                 <h4 className="text-sm font-semibold text-[#0A0A0A] mb-1.5">Rekomendasi Paket</h4>
-                <p className="text-sm text-[#0A0A0A] font-medium">{item.recommendedPackage}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm text-[#0A0A0A] font-medium">{item.recommendedPackage}</p>
+                  {matchedPkg && (
+                    <>
+                      <span aria-hidden="true" className="text-[#737373]">·</span>
+                      {matchedPkg.originalPrice && (
+                        <span className="text-xs text-[#737373] line-through tabular-nums">
+                          {matchedPkg.originalPrice}
+                        </span>
+                      )}
+                      <span className="text-sm font-semibold text-[#0A0A0A] tabular-nums">
+                        {matchedPkg.price}
+                      </span>
+                      {matchedPkg.originalPrice && (
+                        <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-[#0A0A0A] text-white rounded">
+                          Promo
+                        </span>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
             </div>
 
