@@ -438,6 +438,30 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       motifLabel: 'Premium Invitation · Khitanan',
     },
   },
+  {
+    id: 'contoh-exclusive-invitation-1',
+    title: 'Design & Presets — Exclusive Invitation',
+    category: 'Exclusive Invitation',
+    filterGroup: 'Exclusive Invitation',
+    eventType: 'Wedding',
+    description:
+      'Contoh nyata website undangan digital paket Exclusive Invitation bernuansa adat Jawa klasik dengan ornamen batik elegan, latar merah marun mewah, serta tautan website aktif.',
+    image: '/assets/aistudio/3c1fd54d-bbfc-4cd2-a837-a27e17d64f78_f70c448c.jpg',
+    isScreenshot: true,
+    demoUrl: 'https://exclusife.vowsss.com/',
+    recommendedPackage: 'Exclusive Invitation',
+    demoPreview: {
+      coupleNames: 'Design & Presets',
+      weddingDate: 'Jumat, 08 Januari 2027',
+      venue: 'Lokasi Acara',
+      city: 'Adat Jawa Batik Mewah',
+      quote: 'The Wedding Of Design & Presets.',
+      accentHex: '#0A0A0A',
+      surfaceHex: '#FFFFFF',
+      inkHex: '#0A0A0A',
+      motifLabel: 'Exclusive Invitation',
+    },
+  },
 ];
 
 export const ORDER_STEPS: OrderStep[] = [
