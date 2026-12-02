@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { BRAND_CONFIG, buildConsultationUrl, buildEmailMailtoUrl } from '../config/brand';
 import { INVITATION_CATEGORIES, PRICING_PACKAGES } from '../data/siteData';
-import { GmailIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
+import { GmailIcon, InstagramIcon, TikTokIcon, WebsiteIcon, WhatsAppIcon } from './SocialIcons';
 
 interface ContactSectionProps {
   onOpenEmailModal?: () => void;
@@ -133,6 +133,24 @@ export function ContactSection({ onOpenEmailModal }: ContactSectionProps) {
                     <p className="text-xs text-[#525252]">Email</p>
                     <p className="text-sm font-medium text-[#0A0A0A] truncate">
                       {BRAND_CONFIG.contact.email}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[#0A0A0A] group-hover:text-[#5BE2E7] opacity-60 group-hover:opacity-100 transition-colors shrink-0" />
+              </a>
+
+              <a
+                href={BRAND_CONFIG.contact.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sm:col-span-2 p-4 bg-white border border-[#E5E5E5] hover:border-[#5BE2E7] rounded-lg flex items-center justify-between gap-3 transition-colors group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <WebsiteIcon className="w-6 h-6" />
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#525252]">Website</p>
+                    <p className="text-sm font-medium text-[#0A0A0A] truncate">
+                      {BRAND_CONFIG.contact.websiteDisplay}
                     </p>
                   </div>
                 </div>

@@ -15,6 +15,8 @@ export const BRAND_CONFIG = {
     tiktokHandle: '@vowsss.id',
     tiktokUrl: 'https://www.tiktok.com/@vowsss.id?_r=1&_t=ZS-9BkbcmOvbqZ',
     email: 'Vowsss.id@gmail.com',
+    websiteUrl: 'https://vowsss.com/',
+    websiteDisplay: 'vowsss.com',
     studioCity: 'Jakarta & Melayani Seluruh Indonesia',
   },
 } as const;

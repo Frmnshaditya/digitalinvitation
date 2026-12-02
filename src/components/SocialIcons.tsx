@@ -45,3 +45,14 @@ export function GmailIcon({ className = 'w-[18px] h-[18px]' }: IconProps) {
     />
   );
 }
+
+export function WebsiteIcon({ className = 'w-[18px] h-[18px]' }: IconProps) {
+  return (
+    <img
+      src="/icons/website.png"
+      alt=""
+      aria-hidden="true"
+      className={`${className} object-contain shrink-0 select-none`}
+    />
+  );
+}

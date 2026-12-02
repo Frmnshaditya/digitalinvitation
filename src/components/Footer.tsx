@@ -1,7 +1,7 @@
 import { BRAND_CONFIG, buildConsultationUrl, buildEmailMailtoUrl } from '../config/brand';
 import { NAV_ITEMS } from '../data/siteData';
 import { BrandLogo } from './BrandLogo';
-import { GmailIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
+import { GmailIcon, InstagramIcon, TikTokIcon, WebsiteIcon, WhatsAppIcon } from './SocialIcons';
 
 interface FooterProps {
   onOpenEmailModal?: () => void;
@@ -97,6 +97,17 @@ export function Footer({ onOpenEmailModal }: FooterProps) {
                 >
                   <TikTokIcon className="w-[18px] h-[18px]" />
                   <span>TikTok: {BRAND_CONFIG.contact.tiktokHandle}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BRAND_CONFIG.contact.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 hover:text-[#5BE2E7] transition-colors"
+                >
+                  <WebsiteIcon className="w-[18px] h-[18px] drop-shadow-[0_0_1px_rgba(255,255,255,0.45)]" />
+                  <span>Website: {BRAND_CONFIG.contact.websiteDisplay}</span>
                 </a>
               </li>
             </ul>
