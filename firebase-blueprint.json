@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Testimoni pelanggan Vowsss Digital yang dikirim tanpa login setelah melewati pemeriksaan email otomatis dan menunggu moderasi publikasi.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nama lengkap pelanggan pengirim testimoni.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Alamat email pelanggan yang telah lulus validasi sintaks, domain, MX record, dan non-disposable. Tidak pernah ditampilkan di UI publik.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Rating kepuasan pelanggan skala 1 sampai 5."
+        },
+        "message": {
+          "type": "string",
+          "description": "Isi pesan testimoni pelanggan (teks biasa).",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "emailStatus": {
+          "type": "string",
+          "description": "Hasil status kelayakan email sebelum pengiriman.",
+          "enum": ["VALID"]
+        },
+        "publicationStatus": {
+          "type": "string",
+          "description": "Status moderasi publikasi testimoni.",
+          "enum": ["PENDING", "APPROVED", "REJECTED"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pengiriman menggunakan Firestore serverTimestamp."
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "rating",
+        "message",
+        "emailStatus",
+        "publicationStatus",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/testimonials/{testimonialId}": {
+      "schema": {
+        "$ref": "#/entities/Testimonial"
+      },
+      "description": "Koleksi testimoni pelanggan Vowsss Digital. Pengunjung umum hanya dapat membaca dokumen dengan publicationStatus == 'APPROVED' dan membuat dokumen baru dengan publicationStatus == 'PENDING'."
+    }
+  }
+}

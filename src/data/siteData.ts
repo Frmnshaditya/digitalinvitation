@@ -83,6 +83,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Layanan', href: '#layanan' },
   { label: 'Pricelist', href: '#pricelist' },
   { label: 'Template', href: '#template' },
+  { label: 'Testimoni', href: '#testimoni' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Kontak', href: '#kontak' },
 ];
@@ -194,7 +195,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     id: 'basic',
     number: '01',
     name: 'BASIC INVITATION',
-    originalPrice: 'Rp150.000',
+    originalPrice: 'Rp115.000',
     price: 'Rp50.000',
     subtitle: 'Template Pilihan',
     badge: 'Harga Promo',
@@ -279,7 +280,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       'Contoh nyata website undangan digital paket Basic Invitation lengkap dengan sampul elegan, nama tamu undangan, tanggal acara, dan tautan subdomain aktif.',
     image: '/src/assets/images/basic_invitation_naufal_amanda_v2_1795521177636.jpg',
     isScreenshot: true,
-    demoUrl: 'https://basicinvitation.digitalinvitation.biz.id/',
+    demoUrl: 'https://basic.vowsss.com/',
     recommendedPackage: 'Basic Invitation',
     demoPreview: {
       coupleNames: 'Naufal & Amanda',

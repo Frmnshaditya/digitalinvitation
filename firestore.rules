@@ -1,0 +1,80 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string
+        && id.size() > 0
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprint matching firebase-blueprint.json
+    function isValidTestimonialCreate(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'rating',
+          'message',
+          'emailStatus',
+          'publicationStatus',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'email',
+          'rating',
+          'message',
+          'emailStatus',
+          'publicationStatus',
+          'createdAt'
+        ])
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 80
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.message is string
+        && data.message.size() >= 10
+        && data.message.size() <= 600
+        && data.emailStatus is string
+        && data.emailStatus == 'VALID'
+        && data.publicationStatus is string
+        && data.publicationStatus == 'PENDING'
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    match /testimonials/{testimonialId} {
+      // Public visitors can only read APPROVED testimonials
+      allow list: if existing().publicationStatus == 'APPROVED';
+      allow get: if isValidId(testimonialId) && existing().publicationStatus == 'APPROVED';
+
+      // Public visitors can submit testimonials without login, locked strictly to PENDING + VALID + request.time
+      allow create: if isValidId(testimonialId) && isValidTestimonialCreate(incoming());
+
+      // Public visitors cannot update, approve, or delete submitted testimonials
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

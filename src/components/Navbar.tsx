@@ -52,7 +52,7 @@ export function Navbar() {
         </a>
 
         {/* Zone 2: Navigation Links */}
-        <nav aria-label="Navigasi Utama" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Navigasi Utama" className="hidden lg:flex items-center gap-5 xl:gap-6">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNavHref === item.href;
             return (
